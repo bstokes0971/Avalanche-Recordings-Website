@@ -115,6 +115,19 @@ vite.config.ts
 
 tsconfig.json paths
 
+🎧 Audio Player
+
+Covers on the home page play in-site when their release has `tracks` in `src/data/releases.ts`:
+
+```ts
+tracks: [{ title: "Falling Apart", src: "/audio/cyaan-falling-apart.m4a" }],
+```
+
+- One track = the cover plays that featured song. Several tracks = the whole release plays in order.
+- Releases without `tracks` keep linking out (Spotify / YouTube / Bandcamp).
+- The player lives in `src/app/player/` and wraps the whole app, so playback continues across pages.
+- `src` can be a local file in `public/audio/` or a full URL (e.g. Cloudflare R2) — nothing else changes.
+
 🎯 Future Ideas
 
 Add CMS or JSON-driven content for releases
