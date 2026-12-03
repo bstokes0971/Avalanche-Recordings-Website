@@ -53,3 +53,11 @@
 .player-range:focus-visible::-webkit-slider-thumb { opacity: 1; }
 .player-range:hover::-moz-range-thumb,
 .player-range:focus-visible::-moz-range-thumb { opacity: 1; }
+
+/* Only one play bubble at a time: while another cover is hovered,
+   hide the playing cover's overlay (its progress line stays). */
+@media (hover: hover) {
+  .album-grid:has(.album-cover:hover) .album-cover:not(:hover) .album-overlay {
+    opacity: 0;
+  }
+}

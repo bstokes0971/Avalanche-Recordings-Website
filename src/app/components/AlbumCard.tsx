@@ -21,13 +21,13 @@ export function AlbumCard({ release }: { release: Release }) {
           type="button"
           onClick={() => playRelease(release)}
           aria-label={`${playingNow ? "Pause" : "Play"} ${album} by ${artist}`}
-          className="group relative aspect-square overflow-hidden bg-neutral-900 block w-full cursor-pointer"
+          className="album-cover group relative aspect-square overflow-hidden bg-neutral-900 block w-full cursor-pointer"
         >
           {cover}
 
           {/* Overlay + big play bubble: on hover (desktop), always on the active cover. */}
           <span
-            className={`absolute inset-0 flex items-center justify-center bg-black/45 transition-opacity duration-200 ${
+            className={`album-overlay absolute inset-0 flex items-center justify-center bg-black/45 transition-opacity duration-200 ${
               active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
             }`}
           >
